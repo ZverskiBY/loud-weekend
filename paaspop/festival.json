@@ -1,0 +1,52 @@
+{
+  "operation": "onboardFestival",
+  "festival": {
+    "slug": "paaspop",
+    "name": "Paaspop",
+    "countryCode": "NL",
+    "city": "Schijndel",
+    "officialUrl": "https://www.paaspop.nl/",
+    "evidenceUrl": "https://www.paaspop.nl/veelgestelde-vragen",
+    "excerpt": "Veelgestelde vragen | Paaspop 2027 […] Paaspop vindt plaats op festivalterrein De Molenheide in Schijndel […] Iedereen in Nederland is verplicht om een geldig legitimatiebewijs (paspoort, ID en/of rijbewijs) op zak te hebben. Dit geldt dus ook voor Paaspop."
+  },
+  "editionYear": 2027,
+  "source": { "url": "https://www.paaspop.nl/", "refreshPolicy": "daily" },
+  "recipe": {
+    "binding": {
+      "version": 1,
+      "bindingId": "paaspop",
+      "revision": 1,
+      "editionYear": 2027,
+      "origin": "https://www.paaspop.nl",
+      "entryPath": "/",
+      "documentPaths": ["/"],
+      "pageSequence": {
+        "maxPages": 3,
+        "routes": [
+          { "path": "/veelgestelde-vragen", "format": "html" },
+          { "path": "/line-up", "format": "html" }
+        ],
+        "discovery": "function parse({ documents }) {\n  const pages = [{ path: \"/veelgestelde-vragen\", parent: 0 }, { path: \"/line-up\", parent: 0 }];\n  return { next: documents.length === 1 ? pages : [] };\n}\n"
+      },
+      "lineupPage": "full"
+    },
+    "recipe": {
+      "version": 2,
+      "recipeId": "paaspop",
+      "revision": 1,
+      "engine": "quickjs-wasm-v1"
+    },
+    "documentRoles": {
+      "startDate": "entry-and-pages",
+      "endDate": "entry-and-pages",
+      "city": "entry-and-pages",
+      "status": "entry",
+      "lineup": "page-2"
+    },
+    "completeCandidate": {
+      "requiredFields": ["startDate", "endDate", "status", "lineup"],
+      "pageSequence": true
+    }
+  },
+  "reason": "The organizer announced the 2027 edition with its dates and first acts"
+}

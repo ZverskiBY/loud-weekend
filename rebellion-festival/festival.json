@@ -1,0 +1,56 @@
+{
+  "operation": "onboardFestival",
+  "festival": {
+    "slug": "rebellion-festival",
+    "name": "Rebellion Festival",
+    "aliases": ["Rebellion Festivals"],
+    "countryCode": "GB",
+    "city": "Blackpool",
+    "officialUrl": "https://www.rebellionfestivals.com/",
+    "evidenceUrl": "https://www.rebellionfestivals.com/privacy-policy",
+    "excerpt": "5th - 8th August 2027 winter gardens blackpool uk […] Rebellion Festivals Limited (Rebellion Festivals) customer privacy notice […] AS WE ARE INCORPORATED IN THE UNITED KINGDOM […] https://www.rebellionfestivals.com/terms-conditions: Event means Rebellion Festival and each of its constituent events in each year"
+  },
+  "editionYear": 2027,
+  "source": { "url": "https://www.rebellionfestivals.com/", "refreshPolicy": "daily" },
+  "recipe": {
+    "binding": {
+      "version": 1,
+      "bindingId": "rebellion-festival",
+      "revision": 1,
+      "editionYear": 2027,
+      "origin": "https://www.rebellionfestivals.com",
+      "entryPath": "/",
+      "documentPaths": ["/"],
+      "pageSequence": {
+        "maxPages": 4,
+        "routes": [
+          { "path": "/info", "format": "html" },
+          { "path": "/line-up", "format": "html" },
+          {
+            "url": "https://www.rebellionfestivals.com/line-up?BandOrderBy=BandASC",
+            "format": "html"
+          }
+        ],
+        "discovery": "function parse({ documents }) {\n  const next = [\n    { path: \"/info\", parent: 0 },\n    { path: \"/line-up\", parent: 0 },\n    { url: \"https://www.rebellionfestivals.com/line-up?BandOrderBy=BandASC\", parent: 0 },\n  ];\n  return { next: documents.length === 1 ? next : [] };\n}\n"
+      }
+    },
+    "recipe": {
+      "version": 2,
+      "recipeId": "rebellion-festival",
+      "revision": 1,
+      "engine": "quickjs-wasm-v1"
+    },
+    "documentRoles": {
+      "startDate": "page-1",
+      "endDate": "page-1",
+      "city": "page-1",
+      "status": "page-2",
+      "lineup": "pages"
+    },
+    "completeCandidate": {
+      "requiredFields": ["startDate", "endDate", "status", "lineup"],
+      "pageSequence": true
+    }
+  },
+  "reason": "The organizer announced the 2027 edition with its dates and early confirmations"
+}

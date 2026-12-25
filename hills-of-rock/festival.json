@@ -1,0 +1,49 @@
+{
+  "operation": "onboardFestival",
+  "festival": {
+    "slug": "hills-of-rock",
+    "name": "Hills of Rock",
+    "countryCode": "BG",
+    "city": "Plovdiv",
+    "officialUrl": "https://hillsofrock.com/en/",
+    "evidenceUrl": "https://hillsofrock.com/en/",
+    "excerpt": "When and where is Hills of Rock 2027? 22 to 25 July 2027 (Thursday to Sunday) at Plovdiv Rowing Canal. […] The eighth edition of the biggest heavy music festival in Bulgaria."
+  },
+  "editionYear": 2027,
+  "source": { "url": "https://hillsofrock.com/en/", "refreshPolicy": "daily" },
+  "recipe": {
+    "binding": {
+      "version": 1,
+      "bindingId": "hills-of-rock",
+      "revision": 1,
+      "editionYear": 2027,
+      "origin": "https://hillsofrock.com",
+      "entryPath": "/en/",
+      "documentPaths": ["/en/"],
+      "pageSequence": {
+        "maxPages": 2,
+        "routes": [{ "path": "/", "format": "html" }],
+        "discovery": "function parse({ documents }) {\n  return { next: documents.length === 1 ? [{ path: \"/\", parent: 0 }] : [] };\n}\n"
+      },
+      "lineupPage": "full"
+    },
+    "recipe": {
+      "version": 2,
+      "recipeId": "hills-of-rock",
+      "revision": 1,
+      "engine": "quickjs-wasm-v1"
+    },
+    "documentRoles": {
+      "startDate": "entry-and-pages",
+      "endDate": "entry-and-pages",
+      "city": "entry",
+      "status": "entry",
+      "lineup": "entry"
+    },
+    "completeCandidate": {
+      "requiredFields": ["startDate", "endDate", "status", "lineup"],
+      "pageSequence": true
+    }
+  },
+  "reason": "The organizer announced the 2027 edition with its dates and first acts"
+}

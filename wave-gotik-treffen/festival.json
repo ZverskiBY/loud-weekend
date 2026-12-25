@@ -1,0 +1,57 @@
+{
+  "operation": "onboardFestival",
+  "festival": {
+    "slug": "wave-gotik-treffen",
+    "name": "Wave-Gotik-Treffen",
+    "aliases": ["WGT"],
+    "countryCode": "DE",
+    "city": "Leipzig",
+    "officialUrl": "https://www.wave-gotik-treffen.de/",
+    "evidenceUrl": "https://www.wave-gotik-treffen.de/english/info/info.php",
+    "excerpt": "The 34th Wave-Gotik-Treffen 2027 will be from 14th May 2027 until 17th May 2027 in Leipzig/Germany."
+  },
+  "editionYear": 2027,
+  "source": {
+    "url": "https://www.wave-gotik-treffen.de/info/info.php",
+    "refreshPolicy": "daily"
+  },
+  "recipe": {
+    "binding": {
+      "version": 1,
+      "bindingId": "wave-gotik-treffen",
+      "revision": 1,
+      "editionYear": 2027,
+      "origin": "https://www.wave-gotik-treffen.de",
+      "entryPath": "/info/info.php",
+      "documentPaths": ["/info/info.php"],
+      "pageSequence": {
+        "maxPages": 4,
+        "routes": [
+          { "path": "/english/info/info.php", "format": "html" },
+          { "path": "/bands.php", "format": "html" },
+          { "path": "/english/bands.php", "format": "html" }
+        ],
+        "discovery": "function parse({ documents }) {\n  const paths = [\"/english/info/info.php\", \"/bands.php\", \"/english/bands.php\"];\n  return { next: documents.length === 1 ? paths.map((path) => ({ path, parent: 0 })) : [] };\n}\n"
+      },
+      "lineupPage": "full"
+    },
+    "recipe": {
+      "version": 2,
+      "recipeId": "wave-gotik-treffen",
+      "revision": 1,
+      "engine": "quickjs-wasm-v1"
+    },
+    "documentRoles": {
+      "startDate": "entry-and-pages",
+      "endDate": "entry-and-pages",
+      "city": "entry-and-pages",
+      "status": "entry",
+      "lineup": "pages"
+    },
+    "completeCandidate": {
+      "requiredFields": ["startDate", "endDate", "status", "lineup"],
+      "pageSequence": true
+    }
+  },
+  "reason": "The organizer announced the 2027 edition with its dates and first acts"
+}

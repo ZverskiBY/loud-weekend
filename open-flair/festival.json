@@ -1,0 +1,53 @@
+{
+  "operation": "onboardFestival",
+  "festival": {
+    "slug": "open-flair",
+    "name": "Open Flair Festival",
+    "aliases": ["Open Flair"],
+    "countryCode": "DE",
+    "city": "Eschwege",
+    "officialUrl": "https://www.open-flair.de/",
+    "evidenceUrl": "https://www.open-flair.de/2027/artists",
+    "excerpt": "04.-08. August 2027 Eschwege, Germany […] Open Flair Festival 2027"
+  },
+  "editionYear": 2027,
+  "source": { "url": "https://www.open-flair.de/", "refreshPolicy": "daily" },
+  "recipe": {
+    "binding": {
+      "version": 1,
+      "bindingId": "open-flair",
+      "revision": 1,
+      "editionYear": 2027,
+      "origin": "https://www.open-flair.de",
+      "entryPath": "/",
+      "documentPaths": ["/"],
+      "pageSequence": {
+        "maxPages": 3,
+        "routes": [
+          { "path": "/2027/artists", "format": "html" },
+          { "path": "/news/1388-die-4-bandwelle", "format": "html" }
+        ],
+        "discovery": "function parse({ documents }) {\n  const paths = [\"/2027/artists\", \"/news/1388-die-4-bandwelle\"];\n  return { next: documents.length === 1 ? paths.map((path) => ({ path, parent: 0 })) : [] };\n}\n"
+      },
+      "lineupPage": "full"
+    },
+    "recipe": {
+      "version": 2,
+      "recipeId": "open-flair",
+      "revision": 1,
+      "engine": "quickjs-wasm-v1"
+    },
+    "documentRoles": {
+      "startDate": "entry-and-pages",
+      "endDate": "entry-and-pages",
+      "city": "entry",
+      "status": "page-2",
+      "lineup": "page-1"
+    },
+    "completeCandidate": {
+      "requiredFields": ["startDate", "endDate", "status", "lineup"],
+      "pageSequence": true
+    }
+  },
+  "reason": "The organizer announced the 2027 edition with its dates and first acts"
+}

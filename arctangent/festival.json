@@ -1,0 +1,55 @@
+{
+  "operation": "onboardFestival",
+  "festival": {
+    "slug": "arctangent",
+    "name": "ArcTanGent",
+    "aliases": ["ArcTanGent Festival"],
+    "countryCode": "GB",
+    "city": "Moreton-in-Marsh",
+    "officialUrl": "https://arctangent.co.uk/",
+    "evidenceUrl": "https://arctangent.co.uk/about",
+    "excerpt": "ArcTanGent is a festival that aims to celebrate and elevate radically innovative contemporary music. […] The festival takes place on 18th – 21st August 2027 on the idyllic Todenham Manor Farm in Moreton-in-Marsh, UK."
+  },
+  "editionYear": 2027,
+  "source": { "url": "https://arctangent.co.uk/", "refreshPolicy": "daily" },
+  "recipe": {
+    "binding": {
+      "version": 1,
+      "bindingId": "arctangent",
+      "revision": 1,
+      "editionYear": 2027,
+      "origin": "https://arctangent.co.uk",
+      "entryPath": "/",
+      "documentPaths": ["/"],
+      "pageSequence": {
+        "maxPages": 5,
+        "routes": [
+          { "path": "/about", "format": "html" },
+          { "path": "/info/getting-to-atg", "format": "html" },
+          { "path": "/line-up/", "format": "html" },
+          { "url": "https://arctangent.co.uk/hx-line-up?day=all", "format": "html" }
+        ],
+        "discovery": "function parse({ documents }) {\n  const next = [\n    { path: \"/about\", parent: 0 },\n    { path: \"/info/getting-to-atg\", parent: 0 },\n    { path: \"/line-up/\", parent: 0 },\n    { url: \"https://arctangent.co.uk/hx-line-up?day=all\", parent: 0 },\n  ];\n  return { next: documents.length === 1 ? next : [] };\n}\n"
+      },
+      "lineupPage": "full"
+    },
+    "recipe": {
+      "version": 2,
+      "recipeId": "arctangent",
+      "revision": 1,
+      "engine": "quickjs-wasm-v1"
+    },
+    "documentRoles": {
+      "startDate": "page-1",
+      "endDate": "page-1",
+      "city": "pages",
+      "status": "page-3",
+      "lineup": "pages"
+    },
+    "completeCandidate": {
+      "requiredFields": ["startDate", "endDate", "status", "lineup"],
+      "pageSequence": true
+    }
+  },
+  "reason": "The organizer announced the 2027 edition with its dates and first acts"
+}

@@ -1,0 +1,49 @@
+{
+  "operation": "onboardFestival",
+  "festival": {
+    "slug": "vina-rock",
+    "name": "Viña Rock",
+    "countryCode": "ES",
+    "city": "Villarrobledo",
+    "officialUrl": "https://www.vina-rock.com/",
+    "evidenceUrl": "https://www.vina-rock.com/info/villarrobledo/",
+    "excerpt": "Viña Rock 2027 | Villarrobledo […] 29, 30 ABRIL Y 1 MAYO 2027 · VILLARROBLEDO, ALBACETE […] VIÑA ROCK NO SE ENTIENDE SIN VILLARROBLEDO, NUESTRA CASA. […] 02600 Villarrobledo España"
+  },
+  "editionYear": 2027,
+  "source": { "url": "https://www.vina-rock.com/", "refreshPolicy": "daily" },
+  "recipe": {
+    "binding": {
+      "version": 1,
+      "bindingId": "vina-rock",
+      "revision": 1,
+      "editionYear": 2027,
+      "origin": "https://www.vina-rock.com",
+      "entryPath": "/",
+      "documentPaths": ["/"],
+      "pageSequence": {
+        "maxPages": 2,
+        "routes": [{ "path": "/cartel/", "format": "html" }],
+        "discovery": "function parse({ documents }) {\n  return { next: documents.length === 1 ? [{ path: \"/cartel/\", parent: 0 }] : [] };\n}\n"
+      },
+      "lineupPage": "full"
+    },
+    "recipe": {
+      "version": 2,
+      "recipeId": "vina-rock",
+      "revision": 1,
+      "engine": "quickjs-wasm-v1"
+    },
+    "documentRoles": {
+      "startDate": "entry-and-pages",
+      "endDate": "entry-and-pages",
+      "city": "entry-and-pages",
+      "status": "page-1",
+      "lineup": "page-1"
+    },
+    "completeCandidate": {
+      "requiredFields": ["startDate", "endDate", "status", "lineup"],
+      "pageSequence": true
+    }
+  },
+  "reason": "The organizer announced the 2027 edition with its dates and first acts"
+}

@@ -1,0 +1,60 @@
+{
+  "operation": "onboardFestival",
+  "festival": {
+    "slug": "ilosaarirock",
+    "name": "Ilosaarirock",
+    "countryCode": "FI",
+    "city": "Joensuu",
+    "officialUrl": "https://ilosaarirock.fi/",
+    "evidenceUrl": "https://ilosaarirock.fi/info/",
+    "excerpt": "JOENSUU • FINLAND […] Kesän parhaana viikonloppuna tunnettu Ilosaarirock on ikärajaton kolmipäiväinen musiikkifestivaali, joka järjestetään 16.–18. heinäkuuta 2027 Joensuun Laulurinteellä"
+  },
+  "editionYear": 2027,
+  "source": {
+    "url": "https://ilosaarirock.fi/",
+    "refreshPolicy": "daily"
+  },
+  "recipe": {
+    "binding": {
+      "version": 1,
+      "bindingId": "ilosaarirock",
+      "revision": 1,
+      "editionYear": 2027,
+      "origin": "https://ilosaarirock.fi",
+      "entryPath": "/",
+      "documentPaths": ["/"],
+      "pageSequence": {
+        "maxPages": 3,
+        "routes": [
+          {
+            "path": "/info/",
+            "format": "html"
+          },
+          {
+            "path": "/ohjelma/",
+            "format": "html"
+          }
+        ],
+        "discovery": "function parse({ documents }) {\n  const pages = [{ path: \"/info/\", parent: 0 }, { path: \"/ohjelma/\", parent: 0 }];\n  return { next: documents.length === 1 ? pages : [] };\n}\n"
+      },
+      "lineupPage": "full"
+    },
+    "recipe": {
+      "version": 2,
+      "recipeId": "ilosaarirock",
+      "revision": 1,
+      "engine": "quickjs-wasm-v1"
+    },
+    "documentRoles": {
+      "startDate": "entry-and-pages",
+      "endDate": "entry-and-pages",
+      "status": "entry",
+      "lineup": "page-2"
+    },
+    "completeCandidate": {
+      "requiredFields": ["startDate", "endDate", "status", "lineup"],
+      "pageSequence": true
+    }
+  },
+  "reason": "The organizer announced the 2027 edition with its dates and first acts"
+}

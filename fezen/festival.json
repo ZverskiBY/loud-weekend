@@ -1,0 +1,54 @@
+{
+  "operation": "onboardFestival",
+  "festival": {
+    "slug": "fezen",
+    "name": "FEZEN Festival",
+    "aliases": ["FEZEN Fesztivál", "FEZEN"],
+    "countryCode": "HU",
+    "firstOfCountry": true,
+    "city": "Székesfehérvár",
+    "officialUrl": "https://fezen.hu/",
+    "evidenceUrl": "https://fezen.hu/en/info/adatvedelem",
+    "excerpt": "Privacy policy - FEZEN Festival […] Géza utca 70., 8000 Székesfehérvár, Hungary […] First Field, Székesfehérvár 17-19 June 2027"
+  },
+  "editionYear": 2027,
+  "source": { "url": "https://fezen.hu/", "refreshPolicy": "daily" },
+  "recipe": {
+    "binding": {
+      "version": 1,
+      "bindingId": "fezen",
+      "revision": 1,
+      "editionYear": 2027,
+      "origin": "https://fezen.hu",
+      "entryPath": "/",
+      "documentPaths": ["/"],
+      "pageSequence": {
+        "maxPages": 3,
+        "routes": [
+          { "path": "/lineup", "format": "html" },
+          { "path": "/program", "format": "html" }
+        ],
+        "discovery": "function parse({ documents }) {\n  const pages = [{ path: \"/lineup\", parent: 0 }, { path: \"/program\", parent: 0 }];\n  return { next: documents.length === 1 ? pages : [] };\n}\n"
+      },
+      "lineupPage": "full"
+    },
+    "recipe": {
+      "version": 2,
+      "recipeId": "fezen",
+      "revision": 1,
+      "engine": "quickjs-wasm-v1"
+    },
+    "documentRoles": {
+      "startDate": "entry-and-pages",
+      "endDate": "entry-and-pages",
+      "city": "entry-and-pages",
+      "status": "page-1",
+      "lineup": "page-1"
+    },
+    "completeCandidate": {
+      "requiredFields": ["startDate", "endDate", "status", "lineup"],
+      "pageSequence": true
+    }
+  },
+  "reason": "The organizer announced the 2027 edition with its dates and first acts"
+}

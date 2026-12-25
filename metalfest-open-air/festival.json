@@ -1,0 +1,53 @@
+{
+  "operation": "onboardFestival",
+  "festival": {
+    "slug": "metalfest-open-air",
+    "name": "Metalfest Open Air",
+    "aliases": ["Metalfest"],
+    "countryCode": "CZ",
+    "city": "Plzeň",
+    "officialUrl": "https://www.metalfest.cz/cs/",
+    "evidenceUrl": "https://www.metalfest.cz/cs/aktuality",
+    "excerpt": "METALFEST OPEN AIR 2027 – 11. - 13. 6. 2027 – PLZEŇ, Amfiteátr Lochotín […] V ČR se tato velkolepá oslava uskuteční v červnu 2027 na 16. ročníku mezinárodního metalového festivalu METALFEST OPEN AIR!"
+  },
+  "editionYear": 2027,
+  "source": { "url": "https://www.metalfest.cz/cs/", "refreshPolicy": "daily" },
+  "recipe": {
+    "binding": {
+      "version": 1,
+      "bindingId": "metalfest-open-air",
+      "revision": 1,
+      "editionYear": 2027,
+      "origin": "https://www.metalfest.cz",
+      "entryPath": "/cs/",
+      "documentPaths": ["/cs/"],
+      "pageSequence": {
+        "maxPages": 3,
+        "routes": [
+          { "path": "/cs/koncerty/2027-metalfest-open-air", "format": "html" },
+          { "path": "/cs/kapely", "format": "html" }
+        ],
+        "discovery": "function parse({ documents }) {\n  const paths = [\"/cs/koncerty/2027-metalfest-open-air\", \"/cs/kapely\"];\n  return { next: documents.length === 1 ? paths.map((path) => ({ path, parent: 0 })) : [] };\n}\n"
+      },
+      "lineupPage": "full"
+    },
+    "recipe": {
+      "version": 2,
+      "recipeId": "metalfest-open-air",
+      "revision": 1,
+      "engine": "quickjs-wasm-v1"
+    },
+    "documentRoles": {
+      "startDate": "entry-and-pages",
+      "endDate": "entry-and-pages",
+      "city": "entry-and-pages",
+      "status": "page-2",
+      "lineup": "page-2"
+    },
+    "completeCandidate": {
+      "requiredFields": ["startDate", "endDate", "status", "lineup"],
+      "pageSequence": true
+    }
+  },
+  "reason": "The organizer announced the 2027 edition with its dates and first acts"
+}

@@ -1,0 +1,49 @@
+{
+  "operation": "onboardFestival",
+  "festival": {
+    "slug": "bospop",
+    "name": "Bospop",
+    "countryCode": "NL",
+    "city": "Weert",
+    "officialUrl": "https://bospopfestival.nl/",
+    "evidenceUrl": "https://bospopfestival.nl/john-fogerty-santana-slash-joe-bonamassa-beth-hart-crowded-house-amy-macdonald-en-nog-veel-meer-op-45e-editie-van-bospop/",
+    "excerpt": "Bospop, het gezelligste festival van Nederland, vindt plaats op vrijdag 9, zaterdag 10 en zondag 11 juli op Evenemententerrein Weert Noord. […] Line-up Bospop 2027:"
+  },
+  "editionYear": 2027,
+  "source": { "url": "https://bospopfestival.nl/", "refreshPolicy": "daily" },
+  "recipe": {
+    "binding": {
+      "version": 1,
+      "bindingId": "bospop",
+      "revision": 1,
+      "editionYear": 2027,
+      "origin": "https://bospopfestival.nl",
+      "entryPath": "/",
+      "documentPaths": ["/"],
+      "pageSequence": {
+        "maxPages": 2,
+        "routes": [{ "path": "/programma/", "format": "html" }],
+        "discovery": "function parse({ documents }) {\n  return { next: documents.length === 1 ? [{ path: \"/programma/\", parent: 0 }] : [] };\n}\n"
+      },
+      "lineupPage": "full"
+    },
+    "recipe": {
+      "version": 2,
+      "recipeId": "bospop",
+      "revision": 1,
+      "engine": "quickjs-wasm-v1"
+    },
+    "documentRoles": {
+      "startDate": "entry",
+      "endDate": "entry",
+      "city": "entry",
+      "status": "page-1",
+      "lineup": "entry-and-pages"
+    },
+    "completeCandidate": {
+      "requiredFields": ["startDate", "endDate", "status", "lineup"],
+      "pageSequence": true
+    }
+  },
+  "reason": "The organizer announced the 2027 edition with its dates and first acts"
+}

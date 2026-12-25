@@ -1,0 +1,50 @@
+{
+  "operation": "onboardFestival",
+  "festival": {
+    "slug": "cabaret-vert",
+    "name": "Cabaret Vert",
+    "aliases": ["Le Cabaret Vert"],
+    "countryCode": "FR",
+    "city": "Charleville-Mézières",
+    "officialUrl": "https://cabaretvert.com/",
+    "evidenceUrl": "https://cabaretvert.com/",
+    "excerpt": "Festival Cabaret Vert : du 19 au 22 août 2027 […] Les 19.20.21.22 Août 2027 À Charleville-Mézières - Ardenne […] Site du festival Cabaret Vert […] la législation applicable en France"
+  },
+  "editionYear": 2027,
+  "source": { "url": "https://cabaretvert.com/", "refreshPolicy": "daily" },
+  "recipe": {
+    "binding": {
+      "version": 1,
+      "bindingId": "cabaret-vert",
+      "revision": 1,
+      "editionYear": 2027,
+      "origin": "https://cabaretvert.com",
+      "entryPath": "/",
+      "documentPaths": ["/"],
+      "pageSequence": {
+        "maxPages": 2,
+        "routes": [{ "path": "/programmation/", "format": "html" }],
+        "discovery": "function parse({ documents }) {\n  return { next: documents.length === 1 ? [{ path: \"/programmation/\", parent: 0 }] : [] };\n}\n"
+      },
+      "lineupPage": "full"
+    },
+    "recipe": {
+      "version": 2,
+      "recipeId": "cabaret-vert",
+      "revision": 1,
+      "engine": "quickjs-wasm-v1"
+    },
+    "documentRoles": {
+      "startDate": "entry-and-pages",
+      "endDate": "entry-and-pages",
+      "city": "entry",
+      "status": "entry",
+      "lineup": "page-1"
+    },
+    "completeCandidate": {
+      "requiredFields": ["startDate", "endDate", "status", "lineup"],
+      "pageSequence": true
+    }
+  },
+  "reason": "The organizer announced the 2027 edition with its dates and first acts"
+}

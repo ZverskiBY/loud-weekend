@@ -1,0 +1,57 @@
+{
+  "operation": "onboardFestival",
+  "festival": {
+    "slug": "off-festival",
+    "name": "OFF Festival",
+    "aliases": ["OFF Festival Katowice"],
+    "countryCode": "PL",
+    "city": "Katowice",
+    "officialUrl": "https://off-festival.pl/en/",
+    "evidenceUrl": "https://off-festival.pl/en/welcome-to-paradise-interpol-thaiboi-digital-genesis-owusu-and-piss-to-play-at-the-2027-off-festival/",
+    "excerpt": "The OFF Festival’s twentieth edition takes place at Three Pond Valley in Katowice, August 6-8, 2027. As always, get ready for performances by some of the most influential and noteworthy artists spanning a broad range of alternative music. Most of them will be making their stage debuts in Poland, while others will be returning in special, revamped incarnations."
+  },
+  "editionYear": 2027,
+  "source": { "url": "https://off-festival.pl/en/", "refreshPolicy": "daily" },
+  "recipe": {
+    "binding": {
+      "version": 1,
+      "bindingId": "off-festival",
+      "revision": 1,
+      "editionYear": 2027,
+      "origin": "https://off-festival.pl",
+      "entryPath": "/en/",
+      "documentPaths": ["/en/"],
+      "pageSequence": {
+        "maxPages": 4,
+        "routes": [
+          {
+            "path": "/en/welcome-to-paradise-interpol-thaiboi-digital-genesis-owusu-and-piss-to-play-at-the-2027-off-festival/",
+            "format": "html"
+          },
+          { "path": "/en/line-up/", "format": "html" },
+          { "path": "/line-up/", "format": "html" }
+        ],
+        "discovery": "function parse({ documents }) {\n  const news = \"/en/welcome-to-paradise-interpol-thaiboi-digital-genesis-owusu-and-piss-to-play-at-the-2027-off-festival/\";\n  const paths = [news, \"/en/line-up/\", \"/line-up/\"];\n  return { next: documents.length === 1 ? paths.map((path) => ({ path, parent: 0 })) : [] };\n}\n"
+      },
+      "lineupPage": "full"
+    },
+    "recipe": {
+      "version": 2,
+      "recipeId": "off-festival",
+      "revision": 1,
+      "engine": "quickjs-wasm-v1"
+    },
+    "documentRoles": {
+      "startDate": "pages",
+      "endDate": "pages",
+      "city": "entry-and-pages",
+      "status": "entry",
+      "lineup": "pages"
+    },
+    "completeCandidate": {
+      "requiredFields": ["startDate", "endDate", "status", "lineup"],
+      "pageSequence": true
+    }
+  },
+  "reason": "The organizer announced the 2027 edition with its dates and first acts"
+}

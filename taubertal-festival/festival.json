@@ -1,0 +1,50 @@
+{
+  "operation": "onboardFestival",
+  "festival": {
+    "slug": "taubertal-festival",
+    "name": "Taubertal-Festival",
+    "aliases": ["Taubertal"],
+    "countryCode": "DE",
+    "city": "Rothenburg ob der Tauber",
+    "officialUrl": "https://taubertal-festival.de/",
+    "evidenceUrl": "https://taubertal-festival.de/",
+    "excerpt": "Taubertal-Festival 2027 in Rothenburg ob der Tauber […] Rothenburg ob der Tauber / 5. bis 8. August 2027 […] \"addressRegion\":\"Bayern\",\"addressCountry\":\"DE\""
+  },
+  "editionYear": 2027,
+  "source": { "url": "https://taubertal-festival.de/", "refreshPolicy": "daily" },
+  "recipe": {
+    "binding": {
+      "version": 1,
+      "bindingId": "taubertal-festival",
+      "revision": 1,
+      "editionYear": 2027,
+      "origin": "https://taubertal-festival.de",
+      "entryPath": "/",
+      "documentPaths": ["/"],
+      "pageSequence": {
+        "maxPages": 2,
+        "routes": [{ "path": "/bands/", "format": "html" }],
+        "discovery": "function parse({ documents }) {\n  return { next: documents.length === 1 ? [{ path: \"/bands/\", parent: 0 }] : [] };\n}\n"
+      },
+      "lineupPage": "full"
+    },
+    "recipe": {
+      "version": 2,
+      "recipeId": "taubertal-festival",
+      "revision": 1,
+      "engine": "quickjs-wasm-v1"
+    },
+    "documentRoles": {
+      "startDate": "entry",
+      "endDate": "entry",
+      "city": "entry",
+      "status": "entry",
+      "lineup": "page-1"
+    },
+    "completeCandidate": {
+      "requiredFields": ["startDate", "endDate", "status", "lineup"],
+      "pageSequence": true
+    }
+  },
+  "reason": "The organizer announced the 2027 edition with its dates and first acts"
+}

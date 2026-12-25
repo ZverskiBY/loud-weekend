@@ -1,0 +1,51 @@
+{
+  "operation": "onboardFestival",
+  "festival": {
+    "slug": "deichbrand-festival",
+    "name": "Deichbrand Festival",
+    "countryCode": "DE",
+    "city": "Wurster Nordseeküste",
+    "officialUrl": "https://deichbrand.de/",
+    "evidenceUrl": "https://deichbrand.de/en/infos/festivalinfos/journey/",
+    "excerpt": "15. – 18.07.2027 […] DEICHBRAND Festival Otto-Lilienthal-Straße 1 27639 Wurster Nordseeküste […] DEICHBRAND Festival an der Nordsee […] zu den größten und beliebtesten Open-Airs in Deutschland"
+  },
+  "editionYear": 2027,
+  "source": { "url": "https://deichbrand.de/", "refreshPolicy": "daily" },
+  "recipe": {
+    "binding": {
+      "version": 1,
+      "bindingId": "deichbrand-festival",
+      "revision": 1,
+      "editionYear": 2027,
+      "origin": "https://deichbrand.de",
+      "entryPath": "/",
+      "documentPaths": ["/"],
+      "pageSequence": {
+        "maxPages": 3,
+        "routes": [
+          { "path": "/news/detail/erste-bandwelle-2027/", "format": "html" },
+          { "path": "/line-up/", "format": "html" }
+        ],
+        "discovery": "function parse({ documents }) {\n  const paths = [\"/news/detail/erste-bandwelle-2027/\", \"/line-up/\"];\n  return { next: documents.length === 1 ? paths.map((path) => ({ path, parent: 0 })) : [] };\n}\n"
+      },
+      "lineupPage": "full"
+    },
+    "recipe": {
+      "version": 2,
+      "recipeId": "deichbrand-festival",
+      "revision": 1,
+      "engine": "quickjs-wasm-v1"
+    },
+    "documentRoles": {
+      "startDate": "page-1",
+      "endDate": "page-1",
+      "status": "page-1",
+      "lineup": "page-2"
+    },
+    "completeCandidate": {
+      "requiredFields": ["startDate", "endDate", "status", "lineup"],
+      "pageSequence": true
+    }
+  },
+  "reason": "The organizer announced the 2027 edition with its dates and first acts. The country stands on https://deichbrand.de/jobs/"
+}

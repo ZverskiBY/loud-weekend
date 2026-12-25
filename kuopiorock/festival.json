@@ -1,0 +1,56 @@
+{
+  "operation": "onboardFestival",
+  "festival": {
+    "slug": "kuopiorock",
+    "name": "Kuopiorock",
+    "countryCode": "FI",
+    "city": "Kuopio",
+    "officialUrl": "https://kuopiorock.fi/",
+    "evidenceUrl": "https://kuopiorock.fi/",
+    "excerpt": "Kuopiorock juhlitaan seuraavan kerran 29.–31.7.2027. […] Koko Kuopio juhlii taas heinäkuussa 2027. […] Tässäpä vielä muita kieltoja ja kommervenkkejä koska Suomi on sääntövaltio."
+  },
+  "editionYear": 2027,
+  "source": {
+    "url": "https://kuopiorock.fi/",
+    "refreshPolicy": "daily"
+  },
+  "recipe": {
+    "binding": {
+      "version": 1,
+      "bindingId": "kuopiorock",
+      "revision": 1,
+      "editionYear": 2027,
+      "origin": "https://kuopiorock.fi",
+      "entryPath": "/",
+      "documentPaths": ["/"],
+      "pageSequence": {
+        "maxPages": 2,
+        "routes": [
+          {
+            "path": "/ohjelma/",
+            "format": "html"
+          }
+        ],
+        "discovery": "function parse({ documents }) {\n  const pages = [{ path: \"/ohjelma/\", parent: 0 }];\n  return { next: documents.length === 1 ? pages : [] };\n}\n"
+      },
+      "lineupPage": "full"
+    },
+    "recipe": {
+      "version": 2,
+      "recipeId": "kuopiorock",
+      "revision": 1,
+      "engine": "quickjs-wasm-v1"
+    },
+    "documentRoles": {
+      "startDate": "entry-and-pages",
+      "endDate": "entry-and-pages",
+      "status": "page-1",
+      "lineup": "page-1"
+    },
+    "completeCandidate": {
+      "requiredFields": ["startDate", "endDate", "status", "lineup"],
+      "pageSequence": true
+    }
+  },
+  "reason": "The organizer announced the 2027 edition with its dates and first acts"
+}

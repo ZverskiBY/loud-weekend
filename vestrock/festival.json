@@ -1,0 +1,51 @@
+{
+  "operation": "onboardFestival",
+  "festival": {
+    "slug": "vestrock",
+    "name": "Vestrock",
+    "countryCode": "NL",
+    "city": "Hulst",
+    "officialUrl": "https://www.vestrock.nl/en/",
+    "evidenceUrl": "https://www.vestrock.nl/en/faq",
+    "excerpt": "28 - 29 - 30 mei 2027 […] VESTROCK is a music festival in the municipality of Hulst, Zeeuws-Vlaanderen […] Stationsweg 15, 4561 GB, Hulst, Netherlands."
+  },
+  "editionYear": 2027,
+  "source": { "url": "https://www.vestrock.nl/en/", "refreshPolicy": "daily" },
+  "recipe": {
+    "binding": {
+      "version": 1,
+      "bindingId": "vestrock",
+      "revision": 1,
+      "editionYear": 2027,
+      "origin": "https://www.vestrock.nl",
+      "entryPath": "/en/",
+      "documentPaths": ["/en/"],
+      "pageSequence": {
+        "maxPages": 3,
+        "routes": [
+          { "path": "/en/line-up/list", "format": "html" },
+          { "path": "/nl/line-up/lijst", "format": "html" }
+        ],
+        "discovery": "function parse({ documents }) {\n  const pages = [{ path: \"/en/line-up/list\", parent: 0 }, { path: \"/nl/line-up/lijst\", parent: 0 }];\n  return { next: documents.length === 1 ? pages : [] };\n}\n"
+      },
+      "lineupPage": "full"
+    },
+    "recipe": {
+      "version": 2,
+      "recipeId": "vestrock",
+      "revision": 1,
+      "engine": "quickjs-wasm-v1"
+    },
+    "documentRoles": {
+      "startDate": "pages",
+      "endDate": "pages",
+      "status": "pages",
+      "lineup": "pages"
+    },
+    "completeCandidate": {
+      "requiredFields": ["startDate", "endDate", "status", "lineup"],
+      "pageSequence": true
+    }
+  },
+  "reason": "The organizer announced the 2027 edition with its dates and first acts"
+}

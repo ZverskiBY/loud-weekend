@@ -1,0 +1,50 @@
+{
+  "operation": "onboardFestival",
+  "festival": {
+    "slug": "party-san",
+    "name": "Party.San Metal Open Air",
+    "aliases": ["Party.San", "Party.San Open Air"],
+    "countryCode": "DE",
+    "city": "Schlotheim",
+    "officialUrl": "https://www.party-san.de/",
+    "evidenceUrl": "https://www.party-san.de/bands-2027",
+    "excerpt": "Bands 2027 - Party.San Metal Open Air […] Party.San Metal Open Air is located in Schlotheim/Germany."
+  },
+  "editionYear": 2027,
+  "source": { "url": "https://www.party-san.de/bands-2027", "refreshPolicy": "daily" },
+  "recipe": {
+    "binding": {
+      "version": 1,
+      "bindingId": "party-san",
+      "revision": 1,
+      "editionYear": 2027,
+      "origin": "https://www.party-san.de",
+      "entryPath": "/bands-2027",
+      "documentPaths": ["/bands-2027"],
+      "pageSequence": {
+        "maxPages": 2,
+        "routes": [{ "path": "/news", "format": "html" }],
+        "discovery": "function parse({ documents }) {\n  return { next: documents.length === 1 ? [{ path: \"/news\", parent: 0 }] : [] };\n}\n"
+      },
+      "lineupPage": "full"
+    },
+    "recipe": {
+      "version": 2,
+      "recipeId": "party-san",
+      "revision": 1,
+      "engine": "quickjs-wasm-v1"
+    },
+    "documentRoles": {
+      "startDate": "entry-and-pages",
+      "endDate": "entry-and-pages",
+      "city": "entry-and-pages",
+      "status": "entry",
+      "lineup": "entry-and-pages"
+    },
+    "completeCandidate": {
+      "requiredFields": ["startDate", "endDate", "status", "lineup"],
+      "pageSequence": true
+    }
+  },
+  "reason": "The organizer announced the 2027 edition with its dates and first acts"
+}

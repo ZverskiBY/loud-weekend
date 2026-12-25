@@ -1,0 +1,49 @@
+{
+  "operation": "onboardFestival",
+  "festival": {
+    "slug": "amphi-festival",
+    "name": "Amphi Festival",
+    "countryCode": "DE",
+    "city": "Köln",
+    "officialUrl": "https://amphi-festival.de/",
+    "evidenceUrl": "https://amphi-festival.de/en/information/about-amphi/",
+    "excerpt": "Amphi Festival 2027 - Tanzbrunnen Köln […] The Cologne Tanzbrunnen is undoubtedly one of the most beautiful event venues in Germany."
+  },
+  "editionYear": 2027,
+  "source": { "url": "https://amphi-festival.de/", "refreshPolicy": "daily" },
+  "recipe": {
+    "binding": {
+      "version": 1,
+      "bindingId": "amphi-festival",
+      "revision": 1,
+      "editionYear": 2027,
+      "origin": "https://amphi-festival.de",
+      "entryPath": "/",
+      "documentPaths": ["/"],
+      "pageSequence": {
+        "maxPages": 2,
+        "routes": [{ "path": "/programm/line-up/", "format": "html" }],
+        "discovery": "function parse({ documents }) {\n  const page = { path: \"/programm/line-up/\", parent: 0 };\n  return { next: documents.length === 1 ? [page] : [] };\n}\n"
+      },
+      "lineupPage": "full"
+    },
+    "recipe": {
+      "version": 2,
+      "recipeId": "amphi-festival",
+      "revision": 1,
+      "engine": "quickjs-wasm-v1"
+    },
+    "documentRoles": {
+      "startDate": "page-1",
+      "endDate": "page-1",
+      "city": "entry",
+      "status": "entry",
+      "lineup": "page-1"
+    },
+    "completeCandidate": {
+      "requiredFields": ["startDate", "endDate", "status", "lineup"],
+      "pageSequence": true
+    }
+  },
+  "reason": "The organizer announced the 2027 edition with its dates and first acts"
+}

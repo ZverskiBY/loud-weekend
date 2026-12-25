@@ -1,0 +1,54 @@
+{
+  "operation": "onboardFestival",
+  "festival": {
+    "slug": "nos-alive",
+    "name": "NOS Alive",
+    "countryCode": "PT",
+    "city": "Algés",
+    "officialUrl": "https://nosalive.com/",
+    "evidenceUrl": "https://nosalive.com/sombr-confirmado-no-palco-nos-no-dia-10-de-julho/",
+    "excerpt": "O NOS Alive’27 recebe a estreia de sombr em Portugal, no dia 10 de julho. […] chegando finalmente a Portugal em 2027. […] 19.ª edição do festival, que regressa ao Passeio Marítimo de Algés, de 8, 9 e10 de julho."
+  },
+  "editionYear": 2027,
+  "source": { "url": "https://nosalive.com/", "refreshPolicy": "daily" },
+  "recipe": {
+    "binding": {
+      "version": 1,
+      "bindingId": "nos-alive",
+      "revision": 1,
+      "editionYear": 2027,
+      "origin": "https://nosalive.com",
+      "entryPath": "/",
+      "documentPaths": ["/"],
+      "pageSequence": {
+        "maxPages": 5,
+        "routes": [
+          { "path": "/primeiro-dia/", "format": "html" },
+          { "path": "/segundo-dia/", "format": "html" },
+          { "path": "/terceiro-dia/", "format": "html" },
+          { "path": "/myles-smith-confirmado-no-palco-nos-no-dia-10-de-julho/", "format": "html" }
+        ],
+        "discovery": "function parse({ documents }) {\n  const paths = [\"/primeiro-dia/\", \"/segundo-dia/\", \"/terceiro-dia/\", \"/myles-smith-confirmado-no-palco-nos-no-dia-10-de-julho/\"];\n  return { next: documents.length === 1 ? paths.map((path) => ({ path, parent: 0 })) : [] };\n}\n"
+      },
+      "lineupPage": "full"
+    },
+    "recipe": {
+      "version": 2,
+      "recipeId": "nos-alive",
+      "revision": 1,
+      "engine": "quickjs-wasm-v1"
+    },
+    "documentRoles": {
+      "startDate": "entry-and-pages",
+      "endDate": "entry-and-pages",
+      "city": "entry-and-pages",
+      "status": "entry",
+      "lineup": "pages"
+    },
+    "completeCandidate": {
+      "requiredFields": ["startDate", "endDate", "status", "lineup"],
+      "pageSequence": true
+    }
+  },
+  "reason": "The organizer announced the 2027 edition with its dates and first acts"
+}
