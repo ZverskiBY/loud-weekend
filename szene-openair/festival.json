@@ -1,0 +1,52 @@
+{
+  "operation": "onboardFestival",
+  "festival": {
+    "slug": "szene-openair",
+    "name": "Szene Openair",
+    "aliases": ["Szene Openair Lustenau"],
+    "countryCode": "AT",
+    "city": "Lustenau",
+    "officialUrl": "https://www.szeneopenair.at/",
+    "evidenceUrl": "https://www.szeneopenair.at/ueber-uns/",
+    "excerpt": "Das Szene Openair in Lustenau findet 2027 vom 05. bis 07. August statt. […] Als dreitägiges Festival mit Camping-Möglichkeit ist das Szene Openair westlich von Salzburg die einzige Musikveranstaltung seiner Art in Österreich."
+  },
+  "editionYear": 2027,
+  "source": { "url": "https://www.szeneopenair.at/", "refreshPolicy": "daily" },
+  "recipe": {
+    "binding": {
+      "version": 1,
+      "bindingId": "szene-openair",
+      "revision": 1,
+      "editionYear": 2027,
+      "origin": "https://www.szeneopenair.at",
+      "entryPath": "/",
+      "documentPaths": ["/"],
+      "pageSequence": {
+        "maxPages": 3,
+        "routes": [
+          { "path": "/ueber-uns/", "format": "html" },
+          { "path": "/kuenstler/", "format": "html" }
+        ],
+        "discovery": "function parse({ documents }) {\n  const pages = [{ path: \"/ueber-uns/\", parent: 0 }, { path: \"/kuenstler/\", parent: 0 }];\n  return { next: documents.length === 1 ? pages : [] };\n}\n"
+      }
+    },
+    "recipe": {
+      "version": 2,
+      "recipeId": "szene-openair",
+      "revision": 1,
+      "engine": "quickjs-wasm-v1"
+    },
+    "documentRoles": {
+      "startDate": "entry-and-pages",
+      "endDate": "entry-and-pages",
+      "city": "entry-and-pages",
+      "status": "page-2",
+      "lineup": "page-2"
+    },
+    "completeCandidate": {
+      "requiredFields": ["startDate", "endDate", "status", "lineup"],
+      "pageSequence": true
+    }
+  },
+  "reason": "The organizer announced the 2027 edition with its dates and first acts"
+}

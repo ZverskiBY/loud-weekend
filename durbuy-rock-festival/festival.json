@@ -1,0 +1,55 @@
+{
+  "operation": "onboardFestival",
+  "festival": {
+    "slug": "durbuy-rock-festival",
+    "name": "Durbuy Rock Festival",
+    "countryCode": "BE",
+    "city": "Bomal-sur-Ourthe",
+    "officialUrl": "https://www.durbuyrock.be/",
+    "evidenceUrl": "https://www.durbuyrock.be/infos/",
+    "excerpt": "30ème édition : 28 & 29 MAI 2027 […] Le DURBUY ROCK Festival se déroule dans le charmant village de Bomal-sur-Ourthe, rue du Sassin, 1, B-6941 Bomal-sur-Ourthe, près de la cité médiévale de Durbuy, Province de Luxembourg, Wallonie, Belgique."
+  },
+  "editionYear": 2027,
+  "source": { "url": "https://www.durbuyrock.be/infos/", "refreshPolicy": "daily" },
+  "recipe": {
+    "binding": {
+      "version": 1,
+      "bindingId": "durbuy-rock-festival",
+      "revision": 1,
+      "editionYear": 2027,
+      "origin": "https://www.durbuyrock.be",
+      "entryPath": "/infos/",
+      "documentPaths": ["/infos/"],
+      "pageSequence": {
+        "maxPages": 3,
+        "routes": [
+          { "path": "/programmation/", "format": "html" },
+          {
+            "url": "https://www.durbuyrock.be/wp-json/wp/v2/posts?per_page=50&categories=3&after=2026-08-01T00:00:00",
+            "format": "json"
+          }
+        ],
+        "discovery": "// The programme and the news since the last edition.\nfunction parse({ documents }) {\n  const news = \"/wp-json/wp/v2/posts?per_page=50&categories=3&after=2026-08-01T00:00:00\";\n  const next = [\n    { path: \"/programmation/\", parent: 0 },\n    { url: `https://www.durbuyrock.be${news}`, parent: 0 },\n  ];\n  return { next: documents.length === 1 ? next : [] };\n}\n"
+      },
+      "lineupPage": "excerpt"
+    },
+    "recipe": {
+      "version": 2,
+      "recipeId": "durbuy-rock-festival",
+      "revision": 1,
+      "engine": "quickjs-wasm-v1"
+    },
+    "documentRoles": {
+      "startDate": "entry-and-pages",
+      "endDate": "entry-and-pages",
+      "city": "entry",
+      "status": "page-1",
+      "lineup": "pages"
+    },
+    "completeCandidate": {
+      "requiredFields": ["startDate", "endDate", "status", "lineup"],
+      "pageSequence": true
+    }
+  },
+  "reason": "The organizer announced the 2027 edition with its dates and first acts"
+}

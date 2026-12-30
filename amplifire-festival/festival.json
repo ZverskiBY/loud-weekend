@@ -1,0 +1,41 @@
+{
+  "operation": "onboardFestival",
+  "festival": {
+    "slug": "amplifire-festival",
+    "name": "Amplifire Festival",
+    "countryCode": "DE",
+    "city": "Hamburg",
+    "officialUrl": "https://amplifirefestival.de/",
+    "evidenceUrl": "https://amplifirefestival.de/",
+    "excerpt": "Amplifire Festival — 06. & 07. August 2027, Hamburg […] Lerchenstraße 12 22767 Hamburg, Germany"
+  },
+  "editionYear": 2027,
+  "source": { "url": "https://amplifirefestival.de/", "refreshPolicy": "daily" },
+  "recipe": {
+    "binding": {
+      "version": 1,
+      "bindingId": "amplifire-festival",
+      "revision": 1,
+      "editionYear": 2027,
+      "origin": "https://amplifirefestival.de",
+      "entryPath": "/",
+      "documentPaths": ["/"],
+      "lineupPage": "full"
+    },
+    "recipe": {
+      "version": 2,
+      "recipeId": "amplifire-festival",
+      "revision": 1,
+      "engine": "quickjs-wasm-v1"
+    },
+    "documentRoles": {
+      "startDate": "entry",
+      "endDate": "entry",
+      "city": "entry",
+      "status": "entry",
+      "lineup": "entry"
+    },
+    "completeCandidate": { "requiredFields": ["startDate", "endDate", "status", "lineup"] }
+  },
+  "reason": "The organizer announced the 2027 edition with its dates and first acts"
+}

@@ -1,0 +1,52 @@
+{
+  "operation": "onboardFestival",
+  "festival": {
+    "slug": "ruhrpott-rodeo",
+    "name": "Ruhrpott Rodeo",
+    "countryCode": "DE",
+    "city": "Hünxe",
+    "officialUrl": "https://www.ruhrpott-rodeo.de/",
+    "evidenceUrl": "https://www.ruhrpott-rodeo.de/index.php/283-neun-neue-bands-fuers-rodeo",
+    "excerpt": "Die zweite Bandwelle fürs Ruhrpott Rodeo 2027 ist da! […] Vom 2. bis 4. Juli feiern wir mit euch 20 Jahre Ruhrpott Rodeo in Hünxe."
+  },
+  "editionYear": 2027,
+  "source": { "url": "https://www.ruhrpott-rodeo.de/", "refreshPolicy": "daily" },
+  "recipe": {
+    "binding": {
+      "version": 1,
+      "bindingId": "ruhrpott-rodeo",
+      "revision": 1,
+      "editionYear": 2027,
+      "origin": "https://www.ruhrpott-rodeo.de",
+      "entryPath": "/",
+      "documentPaths": ["/"],
+      "pageSequence": {
+        "maxPages": 3,
+        "routes": [
+          { "path": "/index.php/283-neun-neue-bands-fuers-rodeo", "format": "html" },
+          { "url": "https://ruhrpott-rodeo.punk.de/", "format": "html" }
+        ],
+        "discovery": "function parse({ documents }) {\n  const news = { path: \"/index.php/283-neun-neue-bands-fuers-rodeo\", parent: 0 };\n  const shop = { url: \"https://ruhrpott-rodeo.punk.de/\", parent: 0 };\n  return { next: documents.length === 1 ? [news, shop] : [] };\n}\n"
+      },
+      "lineupPage": "excerpt"
+    },
+    "recipe": {
+      "version": 2,
+      "recipeId": "ruhrpott-rodeo",
+      "revision": 1,
+      "engine": "quickjs-wasm-v1"
+    },
+    "documentRoles": {
+      "startDate": "pages",
+      "endDate": "pages",
+      "city": "pages",
+      "status": "page-1",
+      "lineup": "pages"
+    },
+    "completeCandidate": {
+      "requiredFields": ["startDate", "endDate", "status", "lineup"],
+      "pageSequence": true
+    }
+  },
+  "reason": "The organizer announced the 2027 edition with its dates and first acts"
+}

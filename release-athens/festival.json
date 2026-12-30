@@ -1,0 +1,50 @@
+{
+  "operation": "onboardFestival",
+  "festival": {
+    "slug": "release-athens",
+    "name": "Release Athens",
+    "aliases": ["Release Athens Festival"],
+    "countryCode": "GR",
+    "firstOfCountry": true,
+    "city": "Athens",
+    "officialUrl": "https://www.releaseathens.gr/",
+    "evidenceUrl": "https://www.releaseathens.gr/en/about-us/",
+    "excerpt": "Launched in 2016, Release Athens has become one of the most important music events in Athens and across Greece. After a decade at Plateia Nerou, the festival enters a new chapter in 2027 by moving to Markopoulo Complex."
+  },
+  "editionYear": 2027,
+  "source": { "url": "https://www.releaseathens.gr/en/lineup/", "refreshPolicy": "daily" },
+  "recipe": {
+    "binding": {
+      "version": 1,
+      "bindingId": "release-athens",
+      "revision": 1,
+      "editionYear": 2027,
+      "origin": "https://www.releaseathens.gr",
+      "entryPath": "/en/lineup/",
+      "documentPaths": ["/en/lineup/"],
+      "pageSequence": {
+        "maxPages": 2,
+        "routes": [{ "path": "/en/", "format": "html" }],
+        "discovery": "function parse({ documents }) {\n  return { next: documents.length === 1 ? [{ path: \"/en/\", parent: 0 }] : [] };\n}\n"
+      },
+      "lineupPage": "full"
+    },
+    "recipe": {
+      "version": 2,
+      "recipeId": "release-athens",
+      "revision": 1,
+      "engine": "quickjs-wasm-v1"
+    },
+    "documentRoles": {
+      "startDate": "entry-and-pages",
+      "endDate": "entry-and-pages",
+      "status": "entry",
+      "lineup": "entry"
+    },
+    "completeCandidate": {
+      "requiredFields": ["startDate", "endDate", "status", "lineup"],
+      "pageSequence": true
+    }
+  },
+  "reason": "The organizer announced the 2027 edition with its nights and first acts"
+}

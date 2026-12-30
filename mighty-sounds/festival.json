@@ -1,0 +1,59 @@
+{
+  "operation": "onboardFestival",
+  "festival": {
+    "slug": "mighty-sounds",
+    "name": "Mighty Sounds",
+    "countryCode": "CZ",
+    "city": "Tábor",
+    "officialUrl": "https://www.mightysounds.cz/",
+    "evidenceUrl": "https://www.mightysounds.cz/de/",
+    "excerpt": "Mighty Sounds 2027 findet vom 25–27 Juni 2027 auf dem Flugplatz Tábor in Tschechien statt."
+  },
+  "editionYear": 2027,
+  "source": { "url": "https://www.mightysounds.cz/rocnik/2027", "refreshPolicy": "daily" },
+  "recipe": {
+    "binding": {
+      "version": 1,
+      "bindingId": "mighty-sounds",
+      "revision": 1,
+      "editionYear": 2027,
+      "origin": "https://www.mightysounds.cz",
+      "entryPath": "/rocnik/2027",
+      "documentPaths": ["/rocnik/2027"],
+      "pageSequence": {
+        "maxPages": 10,
+        "routes": [
+          { "path": "/", "format": "html" },
+          { "url": "https://www.mightysounds.cz/rocnik/2027?page=2", "format": "html" },
+          { "url": "https://www.mightysounds.cz/rocnik/2027?page=3", "format": "html" },
+          { "url": "https://www.mightysounds.cz/rocnik/2027?page=4", "format": "html" },
+          { "url": "https://www.mightysounds.cz/rocnik/2027?page=5", "format": "html" },
+          { "url": "https://www.mightysounds.cz/rocnik/2027?page=6", "format": "html" },
+          { "url": "https://www.mightysounds.cz/rocnik/2027?page=7", "format": "html" },
+          { "url": "https://www.mightysounds.cz/rocnik/2027?page=8", "format": "html" },
+          { "url": "https://www.mightysounds.cz/rocnik/2027?page=9", "format": "html" }
+        ],
+        "discovery": "// The home page, then the further pages of the list. The first page links to the last one.\nfunction parse({ documents }) {\n  if (documents.length > 1) return { next: [] };\n  const [{ body, url }] = documents;\n  const links = body.matchAll(/href=\"\\/rocnik\\/\\d{4}\\?page=(\\d+)\"/g);\n  const last = Math.max(1, ...[...links].map(([, number]) => Number(number)));\n  const next = [{ path: \"/\", parent: 0 }];\n  for (let page = 2; page <= last; page++) next.push({ url: `${url}?page=${page}`, parent: 0 });\n  return { next };\n}\n"
+      },
+      "lineupPage": "full"
+    },
+    "recipe": {
+      "version": 2,
+      "recipeId": "mighty-sounds",
+      "revision": 1,
+      "engine": "quickjs-wasm-v1"
+    },
+    "documentRoles": {
+      "startDate": "page-1",
+      "endDate": "page-1",
+      "city": "page-1",
+      "status": "entry",
+      "lineup": "entry"
+    },
+    "completeCandidate": {
+      "requiredFields": ["startDate", "endDate", "status", "lineup"],
+      "pageSequence": true
+    }
+  },
+  "reason": "The organizer announced the 2027 edition with its dates and first acts"
+}

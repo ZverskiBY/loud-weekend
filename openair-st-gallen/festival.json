@@ -1,0 +1,50 @@
+{
+  "operation": "onboardFestival",
+  "festival": {
+    "slug": "openair-st-gallen",
+    "name": "OpenAir St.Gallen",
+    "aliases": ["OASG", "Open Air Sankt Gallen"],
+    "countryCode": "CH",
+    "city": "St. Gallen",
+    "officialUrl": "https://www.openairsg.ch/",
+    "evidenceUrl": "https://www.openairsg.ch/",
+    "excerpt": "\"name\":\"OpenAir St.Gallen 2027\",\"url\":\"https:\\/\\/www.openairsg.ch\\/\",\"startDate\":\"2027-07-01\",\"endDate\":\"2027-07-04\",\"location\":{\"@type\":\"Place\",\"name\":\"Sittertobel\",\"address\":{\"@type\":\"PostalAddress\",\"postalCode\":\"9014\",\"addressLocality\":\"St.Gallen\",\"addressRegion\":\"SG\",\"addressCountry\":\"CH\"}}"
+  },
+  "editionYear": 2027,
+  "source": { "url": "https://www.openairsg.ch/", "refreshPolicy": "daily" },
+  "recipe": {
+    "binding": {
+      "version": 1,
+      "bindingId": "openair-st-gallen",
+      "revision": 1,
+      "editionYear": 2027,
+      "origin": "https://www.openairsg.ch",
+      "entryPath": "/",
+      "documentPaths": ["/"],
+      "pageSequence": {
+        "maxPages": 2,
+        "routes": [{ "path": "/line-up/", "format": "html" }],
+        "discovery": "function parse({ documents }) {\n  return { next: documents.length === 1 ? [{ path: \"/line-up/\", parent: 0 }] : [] };\n}\n"
+      },
+      "lineupPage": "full"
+    },
+    "recipe": {
+      "version": 2,
+      "recipeId": "openair-st-gallen",
+      "revision": 1,
+      "engine": "quickjs-wasm-v1"
+    },
+    "documentRoles": {
+      "startDate": "entry-and-pages",
+      "endDate": "entry-and-pages",
+      "city": "entry",
+      "status": "page-1",
+      "lineup": "page-1"
+    },
+    "completeCandidate": {
+      "requiredFields": ["startDate", "endDate", "status", "lineup"],
+      "pageSequence": true
+    }
+  },
+  "reason": "The organizer announced the 2027 edition with its dates and first acts"
+}

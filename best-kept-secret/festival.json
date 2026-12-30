@@ -1,0 +1,53 @@
+{
+  "operation": "onboardFestival",
+  "festival": {
+    "slug": "best-kept-secret",
+    "name": "Best Kept Secret",
+    "aliases": ["Best Kept Secret Festival", "BKS"],
+    "countryCode": "NL",
+    "city": "Hilvarenbeek",
+    "officialUrl": "https://www.bestkeptsecret.nl/",
+    "evidenceUrl": "https://www.bestkeptsecret.nl/",
+    "excerpt": "Best Kept Secret Festival 2027 • Best Kept Secret • JUNE 11-12-13 […] Best Kept Secret Festival 2026 - Sfeer - Zondag @ Beekse Bergen (Hilvarenbeek, Nederland)"
+  },
+  "editionYear": 2027,
+  "source": { "url": "https://www.bestkeptsecret.nl/program/list", "refreshPolicy": "daily" },
+  "recipe": {
+    "binding": {
+      "version": 1,
+      "bindingId": "best-kept-secret",
+      "revision": 1,
+      "editionYear": 2027,
+      "origin": "https://www.bestkeptsecret.nl",
+      "entryPath": "/program/list",
+      "documentPaths": ["/program/list"],
+      "pageSequence": {
+        "maxPages": 3,
+        "routes": [
+          { "path": "/faq", "format": "html" },
+          { "path": "/", "format": "html" }
+        ],
+        "discovery": "function parse({ documents }) {\n  const next = [\"/faq\", \"/\"].map((path) => ({ path, parent: 0 }));\n  return { next: documents.length === 1 ? next : [] };\n}\n"
+      },
+      "lineupPage": "full"
+    },
+    "recipe": {
+      "version": 2,
+      "recipeId": "best-kept-secret",
+      "revision": 1,
+      "engine": "quickjs-wasm-v1"
+    },
+    "documentRoles": {
+      "startDate": "entry-and-pages",
+      "endDate": "entry-and-pages",
+      "city": "page-1",
+      "status": "entry",
+      "lineup": "entry"
+    },
+    "completeCandidate": {
+      "requiredFields": ["startDate", "endDate", "status", "lineup"],
+      "pageSequence": true
+    }
+  },
+  "reason": "The organizer announced the 2027 edition with its dates and first acts"
+}
